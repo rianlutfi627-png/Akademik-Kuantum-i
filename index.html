@@ -1,0 +1,2892 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akademi Kuantum - Platform Pembelajaran Fisika Modern</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><!-- MathJax untuk LaTeX -->
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]]}
+    };
+    </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1a1a2e;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Color Variables */
+        :root {
+            --primary-blue: #1e40af;
+            --secondary-blue: #3b82f6;
+            --light-blue: #dbeafe;
+            --accent-blue: #60a5fa;
+            --dark: #1a1a2e;
+            --gray: #6b7280;
+            --white: #ffffff;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+        
+        /* Landing Page Styles */
+        .landing-wrapper {
+            width: 100%;
+            min-height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .landing-navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .landing-navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .landing-hero {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Hero Slideshow */
+        .hero-slideshow-container {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+        }
+        
+        .hero-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1;
+        }
+        
+        .hero-bg-animation {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .hero-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .hero-circle-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .hero-circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+        
+        .hero-circle-3 {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 10%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-30px) scale(1.1);
+            }
+        }
+        
+        /* Hero Simple Background */
+        .hero-simple-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: linear-gradient(135deg, #e8f1ff 0%, #c9ddff 50%, #ffffff 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        /* Floating Particles */
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #3b82f6;
+            border-radius: 50%;
+            animation: particleFloat 20s infinite linear;
+            opacity: 0.6;
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100%) translateX(50px);
+                opacity: 0;
+            }
+        }
+        
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 18s; }
+        .particle:nth-child(2) { left: 25%; animation-delay: 3s; animation-duration: 22s; }
+        .particle:nth-child(3) { left: 40%; animation-delay: 6s; animation-duration: 20s; }
+        .particle:nth-child(4) { left: 55%; animation-delay: 9s; animation-duration: 19s; }
+        .particle:nth-child(5) { left: 70%; animation-delay: 12s; animation-duration: 21s; }
+        .particle:nth-child(6) { left: 85%; animation-delay: 15s; animation-duration: 23s; }
+        
+        /* Floating Shapes */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.08);
+            animation: shapeFloat 25s infinite ease-in-out;
+        }
+        
+        .floating-shape:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 8s;
+        }
+        
+        .floating-shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes shapeFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-40px) scale(1.1);
+            }
+        }
+        
+        /* Social Media Icons */
+        .social-icons-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .social-icon-link {
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-icon-link:hover {
+            transform: translateY(-5px);
+        }
+        
+        .social-icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon-link:hover .social-icon-circle {
+            box-shadow: 0 12px 35px rgba(30, 64, 175, 0.5);
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+        }
+        
+        /* Contact Section */
+        .contact-section-landing {
+            width: 100%;
+            background: white;
+            padding: 5rem 2rem;
+        }
+        
+        .contact-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .contact-card-item {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1e40af 0%, #3b82f6 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .contact-card-item:hover {
+            transform: translateY(-8px);
+            border-color: #3b82f6;
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.15);
+        }
+        
+        .contact-card-item:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .contact-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .contact-card-item:hover .contact-card-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(30, 64, 175, 0.4);
+        }
+        
+        .contact-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 0.75rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .contact-card-text {
+            color: #6b7280;
+            font-size: 0.95rem;
+            word-break: break-word;
+            line-height: 1.6;
+        }
+        
+        .contact-card-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-card-link:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 400;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            animation: slideUp 1s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+            animation: slideUp 1.2s ease-out;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1e40af;
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            border: 2px solid white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            animation: slideUp 1.4s ease-out;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-4px);
+        }
+        
+        /* Quick Highlight Cards */
+        .quick-highlights-section {
+            width: 100%;
+            background: white;
+            padding: 4rem 0;
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .highlights-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(59, 130, 246, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 80px rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .highlight-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .highlight-card:hover .highlight-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(30, 64, 175, 0.4);
+        }
+        
+        .highlight-icon-wrapper i {
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .highlight-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .highlight-text {
+            font-size: 0.95rem;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 1024px) {
+            .highlights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Info Section */
+        .info-section-new {
+            width: 100%;
+            background: #f9fafb;
+            padding: 6rem 2rem;
+        }
+        
+        .info-container-flex {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .info-text-side {
+            padding: 2rem 0;
+        }
+        
+        .info-section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e40af;
+            margin-bottom: 2rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .info-paragraph {
+            font-size: 1.1rem;
+            color: #4b5563;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-image-side {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+            height: 500px;
+        }
+        
+        .info-image-svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 1024px) {
+            .info-container-flex {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .info-image-side {
+                height: 400px;
+            }
+        }
+        
+        /* Contact Glass Section */
+        .contact-glass-section {
+            width: 100%;
+            position: relative;
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+            overflow: hidden;
+        }
+        
+        .contact-glass-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><circle cx="300" cy="200" r="400" fill="%233b82f6" opacity="0.05"/><circle cx="1600" cy="800" r="500" fill="%2360a5fa" opacity="0.08"/><polygon points="960,100 1200,600 720,600" fill="%23ffffff" opacity="0.03"/></svg>');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+        }
+        
+        .contact-glass-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .contact-glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 32px;
+            padding: 4rem 3rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contact-glass-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .contact-glass-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-form-glass {
+            margin-bottom: 3rem;
+        }
+        
+        .contact-form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-form-label {
+            display: block;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+        
+        .contact-form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .contact-form-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .contact-form-submit {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1e40af;
+            padding: 1.25rem;
+            border-radius: 16px;
+            border: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+            background: white;
+        }
+        
+        .contact-direct-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-direct-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .contact-direct-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .contact-direct-icon {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 0.75rem;
+        }
+        
+        .contact-direct-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+        }
+        
+        @media (max-width: 640px) {
+            .contact-direct-links {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Features Section */
+        .features-section {
+            width: 100%;
+            background: white;
+            padding: 5rem 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #3b82f6;
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            animation: slideUpModal 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+        
+        @keyframes slideUpModal {
+            from {
+                opacity: 0;
+                transform: translateY(60px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .modal-close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ef4444;
+            font-size: 1.25rem;
+        }
+        
+        .modal-close-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        .modal-logo {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: #1f2937;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+        
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.125rem;
+            border-radius: 16px;
+            border: none;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            margin-bottom: 1rem;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-google {
+            width: 100%;
+            background: white;
+            color: #1f2937;
+            padding: 1.125rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-google:hover {
+            border-color: #3b82f6;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+        }
+        
+        .divider span {
+            padding: 0 1.5rem;
+        }
+        
+        /* Main App Styles */
+        .main-app-wrapper {
+            width: 100%;
+            min-height: 100%;
+            background: #f9fafb;
+        }
+        
+        .app-navbar {
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-menu-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1e40af;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-menu-item:hover {
+            color: #3b82f6;
+            transform: translateY(-2px);
+        }
+        
+        .nav-menu-item i {
+            font-size: 1rem;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.75rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #f3f4f6;
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .btn-logout {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-logout:hover {
+            background: #fecaca;
+            transform: translateY(-2px);
+        }
+        
+        /* Category Cards */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .category-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: #3b82f6;
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.15);
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .category-card:hover .category-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* Footer */
+        .footer {
+            width: 100%;
+            background: #f9fafb;
+            border-top: 2px solid #e5e7eb;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        
+        /* Floating Action Button (FAB) Menu */
+        .fab-main {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            font-size: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            z-index: 9999;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .fab-main:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 12px 30px rgba(30, 64, 175, 0.4);
+        }
+        
+        .fab-main.active {
+            transform: rotate(45deg);
+        }
+        
+        .fab-menu {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            background: white;
+            padding: 15px;
+            width: 260px;
+            border-radius: 16px;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+            z-index: 9998;
+            animation: slideUpFade 0.3s ease;
+        }
+        
+        .fab-menu.active {
+            display: flex;
+        }
+        
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fab-menu-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .fab-menu a {
+            text-decoration: none;
+            font-size: 15px;
+            color: #1e40af;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .fab-menu a:hover {
+            background: #dbeafe;
+            transform: translateX(5px);
+        }
+        
+        .fab-menu-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+            margin: 0.5rem 0;
+        }
+        
+        #saranInput {
+            width: 100%;
+            height: 80px;
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            padding: 10px;
+            font-size: 14px;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        #saranInput:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        
+        #saranInput::placeholder {
+            color: #9ca3af;
+        }
+        
+        .send-btn {
+            padding: 12px;
+            border: none;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+        }
+        
+        .send-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Floating Social Buttons */
+        .floating-social-wrapper {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 999;
+        }
+        
+        .floating-social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .floating-social-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .floating-social-btn::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 70px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .floating-social-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .floating-social-btn.whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+        
+        .floating-social-btn.instagram {
+            background: linear-gradient(135deg, #E1306C 0%, #C13584 50%, #833AB4 100%);
+        }
+        
+        .floating-social-btn.facebook {
+            background: linear-gradient(135deg, #1877F2 0%, #0C63D4 100%);
+        }
+        
+        .floating-social-btn.feedback {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        
+        .floating-social-btn.login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .floating-social-wrapper {
+                bottom: 1rem;
+                right: 1rem;
+                gap: 0.75rem;
+            }
+            
+            .floating-social-btn {
+                width: 52px;
+                height: 52px;
+                font-size: 1.25rem;
+            }
+            
+            .floating-social-btn::before {
+                display: none;
+            }
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-menu-right {
+                width: 100%;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .nav-menu-item span {
+                display: none;
+            }
+            
+            .nav-menu-item i {
+                font-size: 1.25rem;
+            }
+            
+            .user-section {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+            
+            .btn-primary,
+            .btn-secondary {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .floating-feedback-btn {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.875rem 1.25rem;
+                font-size: 0.9rem;
+            }
+            
+            .feedback-btn-text {
+                display: none;
+            }
+            
+            .floating-feedback-btn i {
+                font-size: 1.5rem;
+            }
+            
+            .social-icons-wrapper {
+                gap: 1rem;
+            }
+            
+            .social-icon-circle {
+                width: 48px;
+                height: 48px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 10000;
+            animation: slideInRight 0.4s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .toast-success {
+            border-left: 4px solid #10b981;
+        }
+        
+        .toast-error {
+            border-left: 4px solid #ef4444;
+        }
+        
+        .toast-info {
+            border-left: 4px solid #3b82f6;
+        }
+        
+        /* Materi Section Styles */
+        .materi-container {
+            padding: 20px 40px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .kategori-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .kategori-btn {
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+            font-weight: 600;
+        }
+        
+        .kategori-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+        }
+        
+        .kategori-btn.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+        }
+        
+        .materi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            margin-bottom: 20px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .materi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+        }
+        
+        .materi-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #1e40af;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .materi-content {
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-line;
+            color: #374151;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="w-full h-full"><!-- LANDING PAGE VIEW -->
+  <div id="landing-view" class="landing-wrapper"><!-- Navbar -->
+   <nav class="landing-navbar">
+    <div class="nav-container">
+     <div class="logo-section">
+      <div class="logo-icon"><i class="fas fa-atom"></i>
+      </div>
+      <div>
+       <h1 id="platform-name" class="text-2xl font-bold" style="color: #1e40af;">AKADEMI KUANTUM</h1>
+       <p id="tagline" class="text-sm" style="color: #6b7280;">Platform Pembelajaran Fisika Interaktif</p>
+      </div>
+     </div>
+     <div class="nav-menu-right"><a href="#home" class="nav-menu-item"> <i class="fas fa-home"></i> <span>Beranda</span> </a> <a href="#about" class="nav-menu-item"> <i class="fas fa-info-circle"></i> <span>Tentang</span> </a> <a href="#contact" class="nav-menu-item"> <i class="fas fa-envelope"></i> <span>Kontak</span> </a> <button type="button" class="btn-primary" id="nav-login-btn" style="padding: 0.875rem 2rem; font-size: 1rem;"> <i class="fas fa-user"></i> <span>Masuk</span> </button>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="landing-hero" id="home"><!-- Slideshow Background with Real Images -->
+    <div class="hero-slideshow-container"><img class="hero-slide active" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&amp;q=80" alt="Physics Slide 1"> <img class="hero-slide" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1920&amp;q=80" alt="Physics Slide 2"> <img class="hero-slide" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920&amp;q=80" alt="Physics Slide 3"> <img class="hero-slide" src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1920&amp;q=80" alt="Physics Slide 4">
+    </div>
+    <div class="hero-content">
+     <h1 id="hero-title" class="hero-title">AKADEMI KUANTUM</h1>
+     <p id="hero-subtitle" class="hero-subtitle">Eksplorasi Hukum Alam Semesta</p>
+     <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem;"><button type="button" class="btn-primary" id="hero-start-btn"> <i class="fas fa-sign-in-alt"></i> <span>Masuk untuk Melanjutkan</span> </button>
+     </div><!-- Social Icons in Hero -->
+     <div class="social-icons-wrapper"><a href="https://www.instagram.com/alaric_noxmere?igsh=MWtjZmY4OXZ1MHJwNA==" target="_blank" rel="noopener noreferrer" class="social-icon-link">
+       <div class="social-icon-circle"><i class="fab fa-instagram"></i>
+       </div></a> <a href="https://www.facebook.com/rian.mansyah.2025?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="social-icon-link">
+       <div class="social-icon-circle"><i class="fab fa-facebook-f"></i>
+       </div></a> <a href="https://wa.me/6285198465299" target="_blank" rel="noopener noreferrer" class="social-icon-link">
+       <div class="social-icon-circle"><i class="fab fa-whatsapp"></i>
+       </div></a>
+     </div>
+    </div>
+   </section><!-- Quick Highlights Section -->
+   <section class="quick-highlights-section">
+    <div class="highlights-container">
+     <div class="highlights-grid">
+      <div class="highlight-card">
+       <div class="highlight-icon-wrapper"><i class="fas fa-book"></i>
+       </div>
+       <h3 class="highlight-title">Materi Fisika</h3>
+       <p class="highlight-text">Dasar hingga Lanjut</p>
+      </div>
+      <div class="highlight-card">
+       <div class="highlight-icon-wrapper"><i class="fas fa-play"></i>
+       </div>
+       <h3 class="highlight-title">Video Pembelajaran</h3>
+       <p class="highlight-text">Visual interaktif</p>
+      </div>
+      <div class="highlight-card">
+       <div class="highlight-icon-wrapper"><i class="fas fa-clipboard-check"></i>
+       </div>
+       <h3 class="highlight-title">Latihan Soal</h3>
+       <p class="highlight-text">Pilihan ganda &amp; esai</p>
+      </div>
+      <div class="highlight-card">
+       <div class="highlight-icon-wrapper"><i class="fas fa-atom"></i>
+       </div>
+       <h3 class="highlight-title">Simulasi</h3>
+       <p class="highlight-text">Eksperimen digital</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Info Section -->
+   <section class="info-section-new">
+    <div class="info-container-flex">
+     <div class="info-text-side">
+      <h2 class="info-section-title">Tentang Platform Ini</h2>
+      <p class="info-paragraph">Akademi Kuantum adalah platform pembelajaran fisika modern yang menyajikan materi, video, eksperimen, dan latihan soal dalam satu tempat.</p>
+      <p class="info-paragraph">Didesain agar nyaman diakses, minimalis, dan fokus pada pengalaman belajar berkualitas.</p>
+     </div>
+     <div class="info-image-side">
+      <svg class="info-image-svg" viewbox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"><defs>
+        <lineargradient id="labGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#1e40af;stop-opacity:1" />
+         <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+        </lineargradient>
+       </defs> <rect fill="url(#labGrad)" width="800" height="600" /> <circle cx="400" cy="300" r="150" fill="#60a5fa" opacity="0.2" /> <circle cx="200" cy="150" r="80" fill="#93c5fd" opacity="0.3" /> <circle cx="600" cy="450" r="100" fill="#dbeafe" opacity="0.25" /> <rect x="250" y="200" width="300" height="200" rx="20" fill="rgba(255,255,255,0.15)" /> <circle cx="400" cy="300" r="60" fill="#fbbf24" opacity="0.4" /> <line x1="300" y1="100" x2="500" y2="100" stroke="#ffffff" stroke-width="3" opacity="0.3" /> <line x1="300" y1="500" x2="500" y2="500" stroke="#ffffff" stroke-width="3" opacity="0.3" />
+      </svg>
+     </div>
+    </div>
+   </section><!-- Contact Glass Section -->
+   <section class="contact-glass-section" id="contact-new">
+    <div class="contact-glass-bg"></div>
+    <div class="contact-glass-container">
+     <div class="contact-glass-card">
+      <h2 class="contact-glass-title">Ingin bertanya atau butuh bantuan?</h2>
+      <p class="contact-glass-subtitle">Hubungi kami kapan saja.</p>
+      <form class="contact-form-glass" id="contact-glass-form">
+       <div class="contact-form-group"><label class="contact-form-label" for="glass-name">Nama</label> <input type="text" id="glass-name" class="contact-form-input" placeholder="Nama lengkap Anda" required>
+       </div>
+       <div class="contact-form-group"><label class="contact-form-label" for="glass-email">Email</label> <input type="email" id="glass-email" class="contact-form-input" placeholder="rianlutfi627@gmail.com" required>
+       </div>
+       <div class="contact-form-group"><label class="contact-form-label" for="glass-message">Komentar</label> <textarea id="glass-message" class="contact-form-input contact-form-textarea" placeholder="Tulis pesan Anda di sini..." required></textarea>
+       </div><button type="submit" class="contact-form-submit"> <i class="fas fa-paper-plane" style="margin-right: 0.75rem;"></i> Kirim </button>
+      </form>
+      <div class="contact-direct-links"><a href="mailto:rianlutfi627@gmail.com" class="contact-direct-item">
+        <div class="contact-direct-icon"><i class="fas fa-envelope"></i>
+        </div>
+        <div class="contact-direct-label">
+         Email Kami
+        </div></a> <a href="https://wa.me/6285198465299" target="_blank" rel="noopener noreferrer" class="contact-direct-item">
+        <div class="contact-direct-icon"><i class="fab fa-whatsapp"></i>
+        </div>
+        <div class="contact-direct-label">
+         WhatsApp
+        </div></a> <a href="https://www.facebook.com/rian.mansyah.2025?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="contact-direct-item">
+        <div class="contact-direct-icon"><i class="fab fa-facebook-f"></i>
+        </div>
+        <div class="contact-direct-label">
+         Facebook
+        </div></a> <a href="https://www.instagram.com/alaric_noxmere?igsh=MWtjZmY4OXZ1MHJwNA==" target="_blank" rel="noopener noreferrer" class="contact-direct-item">
+        <div class="contact-direct-icon"><i class="fab fa-instagram"></i>
+        </div>
+        <div class="contact-direct-label">
+         Instagram
+        </div></a>
+      </div>
+     </div>
+    </div>
+   </section><!-- Features Section (Hidden before login) -->
+   <section class="features-section" style="display: none;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+     <h2 class="text-4xl font-bold text-center mb-4" style="color: #1e40af;"><i class="fas fa-star" style="color: #f59e0b; margin-right: 0.75rem;"></i> Fitur Unggulan Platform</h2>
+     <p class="text-center mb-12 text-lg" style="color: #6b7280;">Pembelajaran fisika yang komprehensif dan interaktif</p>
+     <div class="category-grid">
+      <div class="feature-card">
+       <div class="feature-icon"><i class="fas fa-video"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="color: #1e40af;">Video Pembelajaran</h3>
+       <p style="color: #6b7280;">Video berkualitas tinggi untuk setiap kategori fisika</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon"><i class="fas fa-book-open"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="color: #1e40af;">Materi Lengkap</h3>
+       <p style="color: #6b7280;">Teori komprehensif dengan rumus dan penjelasan mendalam</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon"><i class="fas fa-clipboard-check"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="color: #1e40af;">Latihan Interaktif</h3>
+       <p style="color: #6b7280;">Soal latihan dengan sistem penilaian otomatis</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Materi Pembelajaran Section (Hidden before login) -->
+   <section style="background: #f9fafb; padding: 5rem 2rem; display: none;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+     <h2 class="text-4xl font-bold text-center mb-4" style="color: #1e40af;"><i class="fas fa-book-reader" style="margin-right: 0.75rem;"></i> Materi Pembelajaran Lengkap</h2>
+     <p class="text-center mb-12 text-lg" style="color: #6b7280;">Teori komprehensif dengan rumus dan contoh soal</p>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+      <div class="feature-card" style="text-align: left;">
+       <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.75rem; flex-shrink: 0;"><i class="fas fa-balance-scale"></i>
+        </div>
+        <div style="flex: 1;">
+         <h3 class="text-xl font-bold mb-2" style="color: #1e40af;">Hukum Newton</h3>
+         <p style="color: #6b7280; margin-bottom: 1rem; font-size: 0.95rem;">Pelajari tiga hukum dasar gerak dan gaya yang mengatur pergerakan benda di alam semesta</p><button type="button" class="btn-primary" style="padding: 0.75rem 1.5rem; font-size: 0.9rem;"> <i class="fas fa-play"></i> <span>Mulai Belajar</span> </button>
+        </div>
+       </div>
+      </div>
+      <div class="feature-card" style="text-align: left;">
+       <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.75rem; flex-shrink: 0;"><i class="fas fa-fire"></i>
+        </div>
+        <div style="flex: 1;">
+         <h3 class="text-xl font-bold mb-2" style="color: #1e40af;">Termodinamika</h3>
+         <p style="color: #6b7280; margin-bottom: 1rem; font-size: 0.95rem;">Eksplorasi energi panas, entropi, dan hukum-hukum yang mengatur sistem termal</p><button type="button" class="btn-primary" style="padding: 0.75rem 1.5rem; font-size: 0.9rem;"> <i class="fas fa-play"></i> <span>Mulai Belajar</span> </button>
+        </div>
+       </div>
+      </div>
+      <div class="feature-card" style="text-align: left;">
+       <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.75rem; flex-shrink: 0;"><i class="fas fa-magnet"></i>
+        </div>
+        <div style="flex: 1;">
+         <h3 class="text-xl font-bold mb-2" style="color: #1e40af;">Elektromagnetik</h3>
+         <p style="color: #6b7280; margin-bottom: 1rem; font-size: 0.95rem;">Pahami hubungan listrik dan magnet serta aplikasinya dalam teknologi modern</p><button type="button" class="btn-primary" style="padding: 0.75rem 1.5rem; font-size: 0.9rem;"> <i class="fas fa-play"></i> <span>Mulai Belajar</span> </button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Latihan Soal Section (Hidden before login) -->
+   <section style="background: white; padding: 5rem 2rem; display: none;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+     <h2 class="text-4xl font-bold text-center mb-4" style="color: #1e40af;"><i class="fas fa-pen-fancy" style="margin-right: 0.75rem;"></i> Latihan Soal Interaktif</h2>
+     <p class="text-center mb-12 text-lg" style="color: #6b7280;">Uji pemahaman Anda dengan berbagai tingkat kesulitan</p>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+      <div class="feature-card" style="border: 2px solid #10b981; position: relative; overflow: hidden;">
+       <div style="position: absolute; top: 1rem; right: 1rem; background: #10b981; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700;">
+        MUDAH
+       </div>
+       <div class="feature-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"><i class="fas fa-check-circle"></i>
+       </div>
+       <h4 class="text-xl font-bold mb-3" style="color: #1e40af;">Latihan Dasar</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">15 soal pilihan ganda untuk pemula</p><button type="button" class="btn-primary" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%);"> <i class="fas fa-play-circle"></i> <span>Mulai Latihan</span> </button>
+      </div>
+      <div class="feature-card" style="border: 2px solid #f59e0b; position: relative; overflow: hidden;">
+       <div style="position: absolute; top: 1rem; right: 1rem; background: #f59e0b; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700;">
+        SEDANG
+       </div>
+       <div class="feature-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);"><i class="fas fa-star"></i>
+       </div>
+       <h4 class="text-xl font-bold mb-3" style="color: #1e40af;">Latihan Menengah</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">20 soal dengan analisis mendalam</p><button type="button" class="btn-primary" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);"> <i class="fas fa-play-circle"></i> <span>Mulai Latihan</span> </button>
+      </div>
+      <div class="feature-card" style="border: 2px solid #ef4444; position: relative; overflow: hidden;">
+       <div style="position: absolute; top: 1rem; right: 1rem; background: #ef4444; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700;">
+        SULIT
+       </div>
+       <div class="feature-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);"><i class="fas fa-fire"></i>
+       </div>
+       <h4 class="text-xl font-bold mb-3" style="color: #1e40af;">Latihan Lanjut</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">25 soal level olimpiade fisika</p><button type="button" class="btn-primary" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem; background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);"> <i class="fas fa-play-circle"></i> <span>Mulai Latihan</span> </button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Video Pembelajaran Section (Hidden before login) -->
+   <section style="background: #f9fafb; padding: 5rem 2rem; display: none;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+     <h2 class="text-4xl font-bold text-center mb-4" style="color: #1e40af;"><i class="fas fa-video" style="margin-right: 0.75rem;"></i> Video Pembelajaran Berkualitas</h2>
+     <p class="text-center mb-12 text-lg" style="color: #6b7280;">Tonton video edukatif dari ahli fisika profesional</p>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+      <div class="feature-card" style="padding: 0; overflow: hidden;">
+       <div style="position: relative; padding-bottom: 56.25%; background: #000;"><iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/kKKM8Y-u7ds" title="Fisika Kuantum" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen> </iframe>
+       </div>
+       <div style="padding: 1.5rem;">
+        <h4 class="text-lg font-bold mb-2" style="color: #1e40af;">Pengantar Fisika Kuantum</h4>
+        <p class="text-sm" style="color: #6b7280;">Memahami dasar-dasar mekanika kuantum</p>
+       </div>
+      </div>
+      <div class="feature-card" style="padding: 0; overflow: hidden;">
+       <div style="position: relative; padding-bottom: 56.25%; background: #000;"><iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/1yaqUI4b974" title="Relativitas Einstein" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen> </iframe>
+       </div>
+       <div style="padding: 1.5rem;">
+        <h4 class="text-lg font-bold mb-2" style="color: #1e40af;">Teori Relativitas Einstein</h4>
+        <p class="text-sm" style="color: #6b7280;">Eksplorasi ruang-waktu dan gravitasi</p>
+       </div>
+      </div>
+      <div class="feature-card" style="padding: 0; overflow: hidden;">
+       <div style="position: relative; padding-bottom: 56.25%; background: #000;"><iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/jTL_sJycQAA" title="Fisika Partikel" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen> </iframe>
+       </div>
+       <div style="padding: 1.5rem;">
+        <h4 class="text-lg font-bold mb-2" style="color: #1e40af;">Fisika Partikel Elementer</h4>
+        <p class="text-sm" style="color: #6b7280;">Menyelami dunia partikel subatomik</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA Section (Hidden before login) -->
+   <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 5rem 2rem; display: none;">
+    <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+     <h2 class="text-4xl font-bold text-white mb-4">Siap Menjadi Ahli Fisika?</h2>
+     <p class="text-xl text-white mb-8" style="opacity: 0.95;">Bergabunglah dengan ribuan pelajar yang telah memulai perjalanan mereka</p><button type="button" class="btn-primary" id="cta-start-btn" style="background: white; color: #667eea; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);"> <i class="fas fa-rocket"></i> <span>Mulai Sekarang Gratis</span> </button>
+    </div>
+   </section><!-- About Section -->
+   <section style="background: white; padding: 5rem 2rem;" id="about">
+    <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+     <h2 class="text-4xl font-bold mb-4" style="color: #1e40af;"><i class="fas fa-info-circle" style="margin-right: 0.75rem;"></i> Tentang Kami</h2>
+     <p class="text-lg mb-6" style="color: #6b7280; line-height: 1.8;">AKADEMI KUANTUM adalah platform pembelajaran fisika modern yang dirancang untuk membuat konsep-konsep fisika kompleks menjadi lebih mudah dipahami. Kami menyediakan materi lengkap, video pembelajaran interaktif, dan latihan soal untuk semua tingkat.</p>
+     <p class="text-lg" style="color: #6b7280; line-height: 1.8;">Dengan metode pembelajaran yang inovatif dan interaktif, kami membantu siswa, mahasiswa, dan penggemar fisika untuk memahami hukum-hukum alam semesta dengan cara yang menyenangkan.</p>
+    </div>
+   </section><!-- Contact Section -->
+   <section class="contact-section-landing" id="contact">
+    <div style="max-width: 1280px; margin: 0 auto;">
+     <h2 class="text-4xl font-bold text-center mb-4" style="color: #1e40af;"><i class="fas fa-envelope-open-text" style="margin-right: 0.75rem;"></i> Hubungi Kami</h2>
+     <p class="text-center mb-12 text-lg" style="color: #6b7280;">Kami siap membantu perjalanan belajar Anda</p>
+     <div class="contact-cards-grid">
+      <div class="contact-card-item">
+       <div class="contact-card-icon"><i class="fas fa-envelope"></i>
+       </div>
+       <h3 class="contact-card-title">Email</h3>
+       <p class="contact-card-text"><span id="contact-email-text">rianlutfi627@gmail.com</span></p>
+      </div>
+      <div class="contact-card-item">
+       <div class="contact-card-icon"><i class="fab fa-whatsapp"></i>
+       </div>
+       <h3 class="contact-card-title">WhatsApp</h3>
+       <p class="contact-card-text"><a href="https://wa.me/6285198465299" target="_blank" rel="noopener noreferrer" class="contact-card-link"> <span id="contact-whatsapp-text">085198465299</span> </a></p>
+      </div>
+      <div class="contact-card-item">
+       <div class="contact-card-icon"><i class="fab fa-facebook-f"></i>
+       </div>
+       <h3 class="contact-card-title">Facebook</h3>
+       <p class="contact-card-text"><a href="https://www.facebook.com/rian.mansyah.2025?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="contact-card-link"> Kunjungi Halaman </a></p>
+      </div>
+      <div class="contact-card-item">
+       <div class="contact-card-icon"><i class="fab fa-instagram"></i>
+       </div>
+       <h3 class="contact-card-title">Instagram</h3>
+       <p class="contact-card-text"><a href="https://www.instagram.com/alaric_noxmere?igsh=MWtjZmY4OXZ1MHJwNA==" target="_blank" rel="noopener noreferrer" class="contact-card-link"> @alaric_noxmere </a></p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Floating Action Button (FAB) with Menu --> <button type="button" class="fab-main" id="fab-toggle" aria-label="Menu Kontak"> ✉️ </button>
+   <div class="fab-menu" id="fab-menu">
+    <div class="fab-menu-title"><i class="fas fa-phone-alt" style="margin-right: 0.5rem;"></i> Hubungi Kami
+    </div><a href="https://wa.me/6285198465299" target="_blank" rel="noopener noreferrer"> <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.25rem;"></i> WhatsApp </a> <a href="https://www.facebook.com/rian.mansyah.2025?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer"> <i class="fab fa-facebook-f" style="color: #1877F2; font-size: 1.25rem;"></i> Facebook </a> <a href="https://www.instagram.com/alaric_noxmere?igsh=MWtjZmY4OXZ1MHJwNA==" target="_blank" rel="noopener noreferrer"> <i class="fab fa-instagram" style="color: #E1306C; font-size: 1.25rem;"></i> Instagram </a> <a href="mailto:rianlutfi627@gmail.com"> <i class="fas fa-envelope" style="color: #ea4335; font-size: 1.25rem;"></i> Email </a>
+    <div class="fab-menu-divider"></div>
+    <div style="margin-top: 0.5rem;"><label style="font-size: 13px; font-weight: 700; color: #1e40af; display: block; margin-bottom: 0.5rem;"> <i class="fas fa-comment-dots" style="margin-right: 0.5rem;"></i> Saran &amp; Masukkan </label> <textarea id="saranInput" placeholder="Tulis saran Anda di sini..."></textarea> <button type="button" class="send-btn" id="fab-send-btn"> <i class="fas fa-paper-plane"></i> Kirim Saran </button>
+    </div>
+   </div><!-- Footer Landing -->
+   <footer class="footer">
+    <div style="max-width: 1280px; margin: 0 auto;">
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 3rem; text-align: left;">
+      <div>
+       <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+        <div style="width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;"><i class="fas fa-atom"></i>
+        </div>
+        <h3 class="text-xl font-bold" style="color: #1e40af;">AKADEMI KUANTUM</h3>
+       </div>
+       <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.6;">Platform pembelajaran fisika terlengkap untuk semua tingkat</p>
+      </div>
+      <div>
+       <h4 class="font-bold mb-3" style="color: #1e40af; font-size: 1.1rem;">Kategori</h4>
+       <ul style="list-style: none;">
+        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #6b7280; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#1e40af'" onmouseout="this.style.color='#6b7280'">Fisika Klasik</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #6b7280; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#1e40af'" onmouseout="this.style.color='#6b7280'">Fisika Modern</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #6b7280; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#1e40af'" onmouseout="this.style.color='#6b7280'">Astronomi</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #6b7280; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#1e40af'" onmouseout="this.style.color='#6b7280'">Komputasional</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-bold mb-3" style="color: #1e40af; font-size: 1.1rem;">Ikuti Kami</h4>
+       <div style="display: flex; gap: 1rem; flex-wrap: wrap;"><a href="https://www.facebook.com/rian.mansyah.2025?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+         <div style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);" onmouseover="this.style.transform='translateY(-4px) scale(1.1)'; this.style.boxShadow='0 8px 25px rgba(30, 64, 175, 0.4)'" onmouseout="this.style.transform=''; this.style.boxShadow='0 4px 15px rgba(30, 64, 175, 0.3)'"><i class="fab fa-facebook-f"></i>
+         </div></a> <a href="https://www.instagram.com/alaric_noxmere?igsh=MWtjZmY4OXZ1MHJwNA==" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+         <div style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);" onmouseover="this.style.transform='translateY(-4px) scale(1.1)'; this.style.boxShadow='0 8px 25px rgba(30, 64, 175, 0.4)'" onmouseout="this.style.transform=''; this.style.boxShadow='0 4px 15px rgba(30, 64, 175, 0.3)'"><i class="fab fa-instagram"></i>
+         </div></a> <a href="https://wa.me/6285198465299" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+         <div style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);" onmouseover="this.style.transform='translateY(-4px) scale(1.1)'; this.style.boxShadow='0 8px 25px rgba(30, 64, 175, 0.4)'" onmouseout="this.style.transform=''; this.style.boxShadow='0 4px 15px rgba(30, 64, 175, 0.3)'"><i class="fab fa-whatsapp"></i>
+         </div></a>
+       </div>
+      </div>
+     </div>
+     <div style="border-top: 2px solid #e5e7eb; padding-top: 2rem; text-align: center;">
+      <p class="text-sm" style="color: #6b7280;">Dikembangkan dengan <i class="fas fa-heart" style="color: #ef4444;"></i> oleh <span id="creator-name" class="font-bold" style="color: #1e40af;">RLZ Creations Co.</span></p>
+      <p class="text-xs mt-2" style="color: #9ca3af;">Copyright © 2025 - All rights reserved</p>
+     </div>
+    </div>
+   </footer>
+  </div><!-- FEEDBACK MODAL -->
+  <div id="feedback-modal" class="modal-overlay hidden">
+   <div class="modal-content"><button type="button" class="modal-close-btn" id="close-feedback-modal-btn"> <i class="fas fa-times"></i> </button>
+    <div class="modal-logo" style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);"><i class="fas fa-paper-plane"></i>
+    </div>
+    <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e40af;">Saran &amp; Masukan</h2>
+    <p class="text-center mb-8" style="color: #6b7280;">Kami menghargai setiap saran Anda untuk meningkatkan platform ini</p>
+    <form id="feedback-form">
+     <div class="form-group"><label class="form-label"> <i class="fas fa-user" style="color: #3b82f6; margin-right: 0.5rem;"></i> Nama (Opsional) </label> <input type="text" id="feedback-name" class="form-input" placeholder="Nama Anda">
+     </div>
+     <div class="form-group"><label class="form-label"> <i class="fas fa-comment-dots" style="color: #3b82f6; margin-right: 0.5rem;"></i> Saran &amp; Masukan </label> <textarea id="feedback-message" class="form-input" rows="5" placeholder="Tulis saran atau masukan Anda di sini..." required style="resize: vertical; min-height: 120px;"></textarea>
+     </div><button type="submit" class="btn-login" style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);"> <i class="fas fa-paper-plane"></i> <span>Kirim Saran</span> </button>
+    </form>
+    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid #e5e7eb; text-align: center;">
+     <p class="text-sm" style="color: #9ca3af;">Saran Anda akan disimpan secara lokal di perangkat ini</p>
+    </div>
+   </div>
+  </div><!-- LOGIN MODAL -->
+  <div id="login-modal" class="modal-overlay hidden">
+   <div class="modal-content"><button type="button" class="modal-close-btn" id="close-modal-btn"> <i class="fas fa-times"></i> </button>
+    <div class="modal-logo"><i class="fas fa-atom"></i>
+    </div>
+    <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e40af;">Masuk ke Akademi Kuantum</h2>
+    <p class="text-center mb-8" style="color: #6b7280;">Masuk untuk melanjutkan pembelajaran Anda</p>
+    <form id="login-form">
+     <div class="form-group"><label class="form-label"> <i class="fas fa-envelope" style="color: #3b82f6; margin-right: 0.5rem;"></i> Email </label> <input type="email" id="input-email" class="form-input" placeholder="nama@email.com" required>
+     </div>
+     <div class="form-group"><label class="form-label"> <i class="fas fa-lock" style="color: #3b82f6; margin-right: 0.5rem;"></i> Password </label> <input type="password" id="input-password" class="form-input" placeholder="Masukkan password" required>
+     </div><button type="submit" class="btn-login"> <i class="fas fa-sign-in-alt"></i> <span>Login Email</span> </button>
+    </form>
+    <div class="divider"><span>ATAU</span>
+    </div><button type="button" class="btn-google" id="google-login-btn"> <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="22" height="22" alt="Google"> <span>Login dengan Google</span> </button>
+   </div>
+  </div><!-- MAIN APP VIEW -->
+  <div id="main-app-view" class="main-app-wrapper hidden"><!-- App Navbar -->
+   <nav class="app-navbar">
+    <div class="nav-container">
+     <div class="logo-section">
+      <div class="logo-icon"><i class="fas fa-atom"></i>
+      </div>
+      <div>
+       <h1 class="text-xl font-bold" style="color: #1e40af;">AKADEMI KUANTUM</h1>
+       <p class="text-xs" style="color: #6b7280;">Platform Pembelajaran Fisika</p>
+      </div>
+     </div>
+     <div class="user-section">
+      <div class="user-info">
+       <div class="user-avatar" id="user-avatar">
+        A
+       </div><span class="font-semibold" style="color: #1f2937;" id="user-name-display">User</span>
+      </div><button type="button" class="btn-logout" id="logout-btn"> <i class="fas fa-sign-out-alt"></i> <span>Keluar</span> </button>
+     </div>
+    </div>
+   </nav><!-- Welcome Section -->
+   <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 3rem 2rem;">
+    <div style="max-width: 1280px; margin: 0 auto; text-align: center;">
+     <h2 class="text-4xl font-bold text-white mb-4">Selamat Datang, <span id="welcome-name">Fisikawan</span>! 🚀</h2>
+     <p class="text-xl text-white" style="opacity: 0.95;">Siap menjelajahi alam semesta fisika?</p>
+    </div>
+   </section><!-- Categories Section -->
+   <section id="categories-section">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 3rem 2rem;">
+     <h3 class="text-3xl font-bold mb-3 text-center" style="color: #1e40af;"><i class="fas fa-graduation-cap" style="margin-right: 1rem;"></i> Pilih Kategori Pembelajaran</h3>
+     <p class="text-center mb-8 text-lg" style="color: #6b7280;">Mulai perjalanan belajar Anda dengan memilih salah satu kategori di bawah ini</p>
+     <div class="category-grid">
+      <div class="category-card" data-category="Fisika Dasar">
+       <div class="category-icon"><i class="fas fa-atom"></i>
+       </div>
+       <h4 class="text-2xl font-bold mb-3" style="color: #1e40af;">Fisika Dasar</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">Hukum Newton, Gerak Lurus, Dinamika</p><button type="button" class="btn-primary category-btn-action" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem;"> <i class="fas fa-play-circle"></i> <span>Mulai Belajar</span> </button>
+      </div>
+      <div class="category-card" data-category="Fisika Listrik">
+       <div class="category-icon"><i class="fas fa-bolt"></i>
+       </div>
+       <h4 class="text-2xl font-bold mb-3" style="color: #1e40af;">Fisika Listrik</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">Hukum Ohm, Rangkaian, Magnetisme</p><button type="button" class="btn-primary category-btn-action" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem;"> <i class="fas fa-play-circle"></i> <span>Mulai Belajar</span> </button>
+      </div>
+      <div class="category-card" data-category="Fisika Modern">
+       <div class="category-icon"><i class="fas fa-microscope"></i>
+       </div>
+       <h4 class="text-2xl font-bold mb-3" style="color: #1e40af;">Fisika Modern</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">Relativitas, Kuantum, Partikel</p><button type="button" class="btn-primary category-btn-action" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem;"> <i class="fas fa-play-circle"></i> <span>Mulai Belajar</span> </button>
+      </div>
+      <div class="category-card" data-category="Termodinamika">
+       <div class="category-icon"><i class="fas fa-fire"></i>
+       </div>
+       <h4 class="text-2xl font-bold mb-3" style="color: #1e40af;">Termodinamika</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">Energi, Panas, Entropi</p><button type="button" class="btn-primary category-btn-action" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem;"> <i class="fas fa-play-circle"></i> <span>Mulai Belajar</span> </button>
+      </div>
+      <div class="category-card" data-category="Kuantum">
+       <div class="category-icon"><i class="fas fa-atom"></i>
+       </div>
+       <h4 class="text-2xl font-bold mb-3" style="color: #1e40af;">Kuantum</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">Mekanika Kuantum, Dualisme</p><button type="button" class="btn-primary category-btn-action" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem;"> <i class="fas fa-play-circle"></i> <span>Mulai Belajar</span> </button>
+      </div>
+      <div class="category-card" data-category="Optik &amp; Gelombang">
+       <div class="category-icon"><i class="fas fa-eye"></i>
+       </div>
+       <h4 class="text-2xl font-bold mb-3" style="color: #1e40af;">Optik &amp; Gelombang</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">Cahaya, Pembiasan, Interferensi</p><button type="button" class="btn-primary category-btn-action" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem;"> <i class="fas fa-play-circle"></i> <span>Mulai Belajar</span> </button>
+      </div>
+      <div class="category-card" data-category="Perkuliahan Lanjut">
+       <div class="category-icon"><i class="fas fa-graduation-cap"></i>
+       </div>
+       <h4 class="text-2xl font-bold mb-3" style="color: #1e40af;">Perkuliahan Lanjut</h4>
+       <p class="text-sm mb-4" style="color: #6b7280;">Persamaan Schrödinger, Kalkulus</p><button type="button" class="btn-primary category-btn-action" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.95rem;"> <i class="fas fa-play-circle"></i> <span>Mulai Belajar</span> </button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Materi Section (Hidden by default) -->
+   <section id="materi-section" class="hidden">
+    <div class="materi-container" style="max-width: 1280px; margin: 0 auto;">
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <h1 style="font-size: 2rem; font-weight: 800; color: #1e40af;"><i class="fas fa-book-open" style="margin-right: 1rem;"></i> Materi Pembelajaran Fisika</h1><button type="button" id="back-to-categories" class="btn-primary" style="padding: 0.875rem 1.5rem; font-size: 0.95rem;"> <i class="fas fa-arrow-left"></i> <span>Kembali</span> </button>
+     </div><!-- KATEGORI -->
+     <div class="kategori-list" id="kategoriList"></div><!-- TEMPAT MATERI -->
+     <div id="materiContent"></div>
+    </div>
+   </section><!-- Footer App -->
+   <footer class="footer">
+    <p class="text-sm" style="color: #6b7280;">Dikembangkan oleh <span class="font-bold" style="color: #1e40af;">RLZ Creations Co.</span></p>
+    <p class="text-xs mt-2" style="color: #9ca3af;">Copyright © 2025 - All rights reserved</p>
+   </footer>
+  </div>
+  <script type="module">
+        // Firebase imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIz....",
+            authDomain: "project-id.firebaseapp.com",
+            projectId: "project-id",
+            storageBucket: "project-id.appspot.com",
+            messagingSenderId: "000000000",
+            appId: "1:00000000:web:xxxxxxxx"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        // Configuration
+        const defaultConfig = {
+            platform_name: "AKADEMI KUANTUM",
+            tagline: "Platform Pembelajaran Fisika Interaktif",
+            hero_title: "Selamat Datang di AKADEMI KUANTUM",
+            hero_subtitle: "Platform pembelajaran fisika modern, interaktif, dan mudah diakses",
+            contact_email: "rianlutfi627@gmail.com",
+            contact_whatsapp: "085198465299",
+            creator_name: "RLZ Creations Co."
+        };
+
+        // Global State
+        let currentUser = null;
+        let isDataInitialized = false;
+
+        // Utility Functions
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                info: 'fa-info-circle'
+            };
+            
+            const colors = {
+                success: '#10b981',
+                error: '#ef4444',
+                info: '#3b82f6'
+            };
+            
+            toast.innerHTML = `
+                <i class="fas ${icons[type]}" style="color: ${colors[type]}; font-size: 1.5rem;"></i>
+                <span style="color: #1f2937; font-weight: 600;">${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Modal Functions
+        function openLoginModal() {
+            const modal = document.getElementById('login-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('login-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function openFeedbackModal() {
+            const modal = document.getElementById('feedback-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closeFeedbackModal() {
+            const modal = document.getElementById('feedback-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            
+            const nameInput = document.getElementById('feedback-name');
+            const messageInput = document.getElementById('feedback-message');
+            
+            const name = nameInput.value.trim() || 'Anonim';
+            const message = messageInput.value.trim();
+            
+            if (!message) {
+                showToast('Harap tulis saran atau masukan Anda!', 'error');
+                return;
+            }
+            
+            // Save to localStorage
+            const savedFeedback = localStorage.getItem('saran_akademi') || '[]';
+            const feedbackArray = JSON.parse(savedFeedback);
+            
+            feedbackArray.push({
+                nama: name,
+                isi: message,
+                waktu: new Date().toLocaleString('id-ID', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            });
+            
+            localStorage.setItem('saran_akademi', JSON.stringify(feedbackArray));
+            
+            // Reset form
+            nameInput.value = '';
+            messageInput.value = '';
+            
+            closeFeedbackModal();
+            showToast(`Terima kasih ${name}! Saran Anda sudah diterima. 💬`, 'success');
+        }
+
+        // Login Functions with Firebase
+        function handleNormalLogin(event) {
+            event.preventDefault();
+            
+            const emailInput = document.getElementById('input-email');
+            const passwordInput = document.getElementById('input-password');
+            
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (!email || !password) {
+                showToast('Email dan password harus diisi!', 'error');
+                return;
+            }
+            
+            // Validasi email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showToast('Format email tidak valid!', 'error');
+                return;
+            }
+            
+            // Show loading
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Memproses...</span>';
+            submitBtn.disabled = true;
+            
+            // Firebase Email/Password Login
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    const user = userCredential.user;
+                    const name = user.displayName || user.email.split('@')[0];
+                    
+                    // Save to localStorage
+                    localStorage.setItem('userName', name);
+                    localStorage.setItem('userEmail', user.email);
+                    localStorage.setItem('loginTimestamp', new Date().toISOString());
+                    
+                    // Reset form
+                    emailInput.value = '';
+                    passwordInput.value = '';
+                    
+                    closeLoginModal();
+                    switchToMainApp(name, user.email);
+                    
+                    showToast('Login berhasil! 🎉', 'success');
+                })
+                .catch((error) => {
+                    console.error('Login error:', error);
+                    let errorMessage = 'Login gagal. Silakan coba lagi.';
+                    
+                    if (error.code === 'auth/user-not-found') {
+                        errorMessage = 'Email tidak terdaftar.';
+                    } else if (error.code === 'auth/wrong-password') {
+                        errorMessage = 'Password salah.';
+                    } else if (error.code === 'auth/invalid-email') {
+                        errorMessage = 'Format email tidak valid.';
+                    } else if (error.code === 'auth/too-many-requests') {
+                        errorMessage = 'Terlalu banyak percobaan. Coba lagi nanti.';
+                    }
+                    
+                    showToast(errorMessage, 'error');
+                })
+                .finally(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+        }
+
+        function handleGoogleLogin() {
+            // Show loading
+            const googleBtn = document.getElementById('google-login-btn');
+            const originalText = googleBtn.innerHTML;
+            googleBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Memproses...</span>';
+            googleBtn.disabled = true;
+            
+            // Firebase Google Login
+            signInWithPopup(auth, provider)
+                .then((result) => {
+                    const user = result.user;
+                    const name = user.displayName || user.email.split('@')[0];
+                    
+                    // Save to localStorage
+                    localStorage.setItem('userName', name);
+                    localStorage.setItem('userEmail', user.email);
+                    localStorage.setItem('loginTimestamp', new Date().toISOString());
+                    
+                    closeLoginModal();
+                    switchToMainApp(name, user.email);
+                    
+                    showToast(`Login Google berhasil! Selamat datang, ${name}! 🎉`, 'success');
+                })
+                .catch((error) => {
+                    console.error('Google login error:', error);
+                    let errorMessage = 'Login Google gagal. Silakan coba lagi.';
+                    
+                    if (error.code === 'auth/popup-closed-by-user') {
+                        errorMessage = 'Login dibatalkan.';
+                    } else if (error.code === 'auth/popup-blocked') {
+                        errorMessage = 'Popup diblokir browser. Izinkan popup untuk login dengan Google.';
+                    }
+                    
+                    showToast(errorMessage, 'error');
+                })
+                .finally(() => {
+                    googleBtn.innerHTML = originalText;
+                    googleBtn.disabled = false;
+                });
+        }
+
+        // Switch Views
+        function switchToMainApp(name, email) {
+            currentUser = { name, email };
+            
+            // Hide landing, show main app
+            document.getElementById('landing-view').classList.add('hidden');
+            document.getElementById('main-app-view').classList.remove('hidden');
+            
+            // Hide FAB menu
+            const fabToggle = document.getElementById('fab-toggle');
+            const fabMenu = document.getElementById('fab-menu');
+            if (fabToggle) {
+                fabToggle.style.display = 'none';
+            }
+            if (fabMenu) {
+                fabMenu.classList.remove('active');
+            }
+            
+            // Update user display
+            document.getElementById('user-name-display').textContent = name;
+            document.getElementById('welcome-name').textContent = name;
+            
+            // Update avatar with first letter
+            const avatar = document.getElementById('user-avatar');
+            if (avatar) {
+                avatar.textContent = name.charAt(0).toUpperCase();
+            }
+            
+            showToast(`Selamat datang, ${name}! 🚀`, 'success');
+            
+            // Save to Data SDK if available
+            if (window.dataSdk && isDataInitialized) {
+                window.dataSdk.create({
+                    user_name: name,
+                    user_email: email,
+                    login_timestamp: new Date().toISOString()
+                }).then(result => {
+                    if (result.isOk) {
+                        console.log('Login saved to Data SDK');
+                    }
+                });
+            }
+        }
+
+        function switchToLanding() {
+            // Hide main app, show landing
+            document.getElementById('main-app-view').classList.add('hidden');
+            document.getElementById('landing-view').classList.remove('hidden');
+            
+            // Show FAB menu again
+            const fabToggle = document.getElementById('fab-toggle');
+            const fabMenu = document.getElementById('fab-menu');
+            if (fabToggle) {
+                fabToggle.style.display = 'flex';
+            }
+            if (fabMenu) {
+                fabMenu.classList.remove('active');
+            }
+            
+            currentUser = null;
+            
+            showToast('Anda telah keluar. Sampai jumpa! 👋', 'info');
+        }
+
+        // Logout Function with Firebase
+        function handleLogout() {
+            const logoutBtn = document.getElementById('logout-btn');
+            const originalText = logoutBtn.innerHTML;
+            logoutBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Keluar...</span>';
+            logoutBtn.disabled = true;
+            
+            // Firebase Sign Out
+            signOut(auth)
+                .then(() => {
+                    // Clear localStorage
+                    localStorage.removeItem('userName');
+                    localStorage.removeItem('userEmail');
+                    localStorage.removeItem('loginTimestamp');
+                    
+                    switchToLanding();
+                })
+                .catch((error) => {
+                    console.error('Logout error:', error);
+                    showToast('Gagal keluar. Silakan coba lagi.', 'error');
+                })
+                .finally(() => {
+                    logoutBtn.innerHTML = originalText;
+                    logoutBtn.disabled = false;
+                });
+        }
+
+        // Check existing login with Firebase Auth State
+        function checkExistingLogin() {
+            // Firebase Auth State Observer
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    // User is signed in
+                    const name = user.displayName || user.email.split('@')[0];
+                    const email = user.email;
+                    
+                    // Update localStorage
+                    localStorage.setItem('userName', name);
+                    localStorage.setItem('userEmail', email);
+                    
+                    // Only switch if not already in main app
+                    if (!document.getElementById('main-app-view').classList.contains('hidden')) {
+                        return;
+                    }
+                    
+                    switchToMainApp(name, email);
+                } else {
+                    // User is signed out - check localStorage for backup
+                    const savedName = localStorage.getItem('userName');
+                    const savedEmail = localStorage.getItem('userEmail');
+                    
+                    if (savedName && savedEmail) {
+                        // Keep user logged in via localStorage (fallback)
+                        switchToMainApp(savedName, savedEmail);
+                    }
+                }
+            });
+        }
+
+        // Element SDK
+        async function onConfigChange(config) {
+            const elements = {
+                'platform-name': config.platform_name || defaultConfig.platform_name,
+                'tagline': config.tagline || defaultConfig.tagline,
+                'hero-title': config.hero_title || defaultConfig.hero_title,
+                'hero-subtitle': config.hero_subtitle || defaultConfig.hero_subtitle,
+                'contact-email-text': config.contact_email || defaultConfig.contact_email,
+                'contact-whatsapp-text': config.contact_whatsapp || defaultConfig.contact_whatsapp,
+                'creator-name': config.creator_name || defaultConfig.creator_name
+            };
+            
+            Object.keys(elements).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = elements[id];
+            });
+        }
+
+        // Data SDK Handler
+        const dataHandler = {
+            onDataChanged(data) {
+                console.log('Data updated:', data.length, 'records');
+            }
+        };
+
+        // Initialize
+        async function init() {
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities: () => ({
+                        recolorables: [],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ['platform_name', config.platform_name || defaultConfig.platform_name],
+                        ['tagline', config.tagline || defaultConfig.tagline],
+                        ['hero_title', config.hero_title || defaultConfig.hero_title],
+                        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+                        ['contact_email', config.contact_email || defaultConfig.contact_email],
+                        ['contact_whatsapp', config.contact_whatsapp || defaultConfig.contact_whatsapp],
+                        ['creator_name', config.creator_name || defaultConfig.creator_name]
+                    ])
+                });
+            }
+            
+            // Initialize Data SDK
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (result.isOk) {
+                    isDataInitialized = true;
+                    console.log('Data SDK initialized');
+                }
+            }
+            
+            await onConfigChange(defaultConfig);
+            
+            // Setup Event Listeners
+            setupEventListeners();
+            
+            // Check existing login
+            checkExistingLogin();
+        }
+
+        function setupEventListeners() {
+            // Login modal triggers
+            const navLoginBtn = document.getElementById('nav-login-btn');
+            const heroStartBtn = document.getElementById('hero-start-btn');
+            const ctaStartBtn = document.getElementById('cta-start-btn');
+            
+            if (navLoginBtn) navLoginBtn.addEventListener('click', openLoginModal);
+            if (heroStartBtn) heroStartBtn.addEventListener('click', openLoginModal);
+            if (ctaStartBtn) ctaStartBtn.addEventListener('click', openLoginModal);
+            
+            // FAB Menu Toggle
+            const fabToggle = document.getElementById('fab-toggle');
+            const fabMenu = document.getElementById('fab-menu');
+            
+            if (fabToggle && fabMenu) {
+                fabToggle.addEventListener('click', () => {
+                    fabMenu.classList.toggle('active');
+                    fabToggle.classList.toggle('active');
+                });
+                
+                // Close FAB menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!fabToggle.contains(e.target) && !fabMenu.contains(e.target)) {
+                        fabMenu.classList.remove('active');
+                        fabToggle.classList.remove('active');
+                    }
+                });
+            }
+            
+            // FAB Send Button
+            const fabSendBtn = document.getElementById('fab-send-btn');
+            if (fabSendBtn) {
+                fabSendBtn.addEventListener('click', () => {
+                    const saranInput = document.getElementById('saranInput');
+                    const message = saranInput.value.trim();
+                    
+                    if (!message) {
+                        showToast('Harap tulis saran Anda terlebih dahulu!', 'error');
+                        return;
+                    }
+                    
+                    // Save to localStorage
+                    const savedFeedback = localStorage.getItem('saran_akademi') || '[]';
+                    const feedbackArray = JSON.parse(savedFeedback);
+                    
+                    feedbackArray.push({
+                        isi: message,
+                        waktu: new Date().toLocaleString('id-ID', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })
+                    });
+                    
+                    localStorage.setItem('saran_akademi', JSON.stringify(feedbackArray));
+                    
+                    // Show success message
+                    showToast('Saran berhasil dikirim! Terima kasih atas masukan Anda. 💬', 'success');
+                    
+                    // Clear input and close menu
+                    saranInput.value = '';
+                    fabMenu.classList.remove('active');
+                    fabToggle.classList.remove('active');
+                });
+            }
+            
+            // Modal close - Login
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            if (closeModalBtn) closeModalBtn.addEventListener('click', closeLoginModal);
+            
+            // Close login modal when clicking outside
+            const loginModal = document.getElementById('login-modal');
+            if (loginModal) {
+                loginModal.addEventListener('click', (e) => {
+                    if (e.target === loginModal) {
+                        closeLoginModal();
+                    }
+                });
+            }
+
+            // Modal close - Feedback
+            const closeFeedbackModalBtn = document.getElementById('close-feedback-modal-btn');
+            if (closeFeedbackModalBtn) closeFeedbackModalBtn.addEventListener('click', closeFeedbackModal);
+            
+            // Close feedback modal when clicking outside
+            const feedbackModal = document.getElementById('feedback-modal');
+            if (feedbackModal) {
+                feedbackModal.addEventListener('click', (e) => {
+                    if (e.target === feedbackModal) {
+                        closeFeedbackModal();
+                    }
+                });
+            }
+
+            // Feedback form submit
+            const feedbackForm = document.getElementById('feedback-form');
+            if (feedbackForm) feedbackForm.addEventListener('submit', handleFeedbackSubmit);
+            
+            // Login form submit
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) loginForm.addEventListener('submit', handleNormalLogin);
+            
+            // Google login
+            const googleLoginBtn = document.getElementById('google-login-btn');
+            if (googleLoginBtn) googleLoginBtn.addEventListener('click', handleGoogleLogin);
+            
+            // Logout
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+        }
+
+        // Hero Slideshow Function
+        function initHeroSlideshow() {
+            const slides = document.querySelectorAll('.hero-slide');
+            if (slides.length === 0) return;
+            
+            let currentSlide = 0;
+            
+            function nextSlide() {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+            
+            // Auto change every 5 seconds
+            setInterval(nextSlide, 5000);
+        }
+        
+        // Navbar scroll effect
+        function initNavbarScroll() {
+            const navbar = document.querySelector('.landing-navbar');
+            if (!navbar) return;
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+        
+        // Contact glass form handler
+        function initContactGlassForm() {
+            const form = document.getElementById('contact-glass-form');
+            if (!form) return;
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('glass-name').value;
+                const email = document.getElementById('glass-email').value;
+                const message = document.getElementById('glass-message').value;
+                
+                showToast(`Terima kasih ${name}! Pesan Anda sudah diterima. 📬`, 'success');
+                
+                // Reset form
+                form.reset();
+            });
+        }
+        
+        // ------------------- DATA MATERI -------------------
+        const materi = {
+            "Fisika Dasar": [
+                {
+                    judul: "Hukum Newton",
+                    isi: `
+Hukum I Newton:
+$F = 0 \\Rightarrow v = konstan$
+
+Hukum II Newton:
+$F = ma$
+
+Hukum III Newton:
+"Aksi = Reaksi"
+
+Contoh soal:
+Sebuah benda bermassa 2 kg mengalami gaya 10 N.
+Percepatan:
+$a = \\frac{F}{m} = \\frac{10}{2} = 5\\,m/s^2$
+`
+                },
+                {
+                    judul: "Gerak Lurus",
+                    isi: `
+Rumus GLB:
+$v = \\frac{s}{t}$
+
+Rumus GLBB:
+$s = v_0 t + \\frac{1}{2}at^2$
+$v = v_0 + at$
+`
+                }
+            ],
+
+            "Fisika Listrik": [
+                {
+                    judul: "Hukum Ohm",
+                    isi: `
+Hukum Ohm:
+$V = IR$
+
+Daya listrik:
+$P = VI = I^2 R = \\frac{V^2}{R}$
+`
+                }
+            ],
+
+            "Fisika Modern": [
+                {
+                    judul: "Teori Relativitas Khusus",
+                    isi: `
+Persamaan energi Einstein:
+$E = mc^2$
+
+Kontraksi panjang:
+$L = L_0 \\sqrt{1 - \\frac{v^2}{c^2}}$
+`
+                }
+            ],
+
+            "Termodinamika": [
+                {
+                    judul: "Hukum I Termodinamika",
+                    isi: `
+Persamaan:
+$\\Delta U = Q - W$
+
+Keterangan:
+$Q$ → panas masuk  
+$W$ → usaha keluar
+`
+                }
+            ],
+
+            "Kuantum": [
+                {
+                    judul: "Dualisme Gelombang-Partikel",
+                    isi: `
+Rumus de Broglie:
+$\\lambda = \\frac{h}{p}$
+
+Fotolistrik:
+$E = hf - \\phi$
+`
+                }
+            ],
+
+            "Optik & Gelombang": [
+                {
+                    judul: "Hukum Snellius",
+                    isi: `
+Rumus:
+$n_1 \\sin \\theta_1 = n_2 \\sin \\theta_2$
+`
+                }
+            ],
+
+            "Perkuliahan Lanjut": [
+                {
+                    judul: "Persamaan Schrödinger",
+                    isi: `
+Persamaan:
+$-\\frac{\\hbar^2}{2m} \\nabla^2 \\psi + V\\psi = E\\psi$
+`
+                },
+                {
+                    judul: "Kalkulus Vector Fisika",
+                    isi: `
+Divergensi:
+$\\nabla \\cdot \\vec{F}$
+
+Curl:
+$\\nabla \\times \\vec{F}$
+
+Gradien:
+$\\nabla f$
+`
+                }
+            ]
+        };
+
+        // ------------------- GENERATE KATEGORI -------------------
+        function generateKategoriButtons() {
+            const kategoriList = document.getElementById("kategoriList");
+            if (!kategoriList) return;
+            
+            kategoriList.innerHTML = '';
+            
+            for (let kat in materi) {
+                let btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "kategori-btn";
+                btn.innerText = kat;
+                btn.onclick = () => loadKategori(kat);
+                kategoriList.appendChild(btn);
+            }
+        }
+
+        // ------------------- TAMPILKAN MATERI -------------------
+        function loadKategori(kat) {
+            let container = document.getElementById("materiContent");
+            if (!container) return;
+            
+            container.innerHTML = "";
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.kategori-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Add active class to clicked button
+            document.querySelectorAll('.kategori-btn').forEach(btn => {
+                if (btn.innerText === kat) {
+                    btn.classList.add('active');
+                }
+            });
+
+            materi[kat].forEach(m => {
+                container.innerHTML += `
+                    <div class="materi-card">
+                        <div class="materi-title">${m.judul}</div>
+                        <div class="materi-content">${m.isi}</div>
+                    </div>
+                `;
+            });
+
+            // Render LaTeX with MathJax
+            if (window.MathJax) {
+                window.MathJax.typesetPromise().catch((err) => console.log('MathJax error:', err));
+            }
+            
+            showToast(`Materi ${kat} dimuat! 📚`, 'success');
+        }
+
+        // ------------------- NAVIGATION BETWEEN SECTIONS -------------------
+        function showMateriSection() {
+            const categoriesSection = document.getElementById('categories-section');
+            const materiSection = document.getElementById('materi-section');
+            
+            if (categoriesSection) categoriesSection.classList.add('hidden');
+            if (materiSection) materiSection.classList.remove('hidden');
+            
+            // Generate kategori buttons
+            generateKategoriButtons();
+        }
+
+        function showCategoriesSection() {
+            const categoriesSection = document.getElementById('categories-section');
+            const materiSection = document.getElementById('materi-section');
+            
+            if (materiSection) materiSection.classList.add('hidden');
+            if (categoriesSection) categoriesSection.classList.remove('hidden');
+        }
+
+        // ------------------- SETUP MATERI EVENT LISTENERS -------------------
+        function setupMateriEventListeners() {
+            // Category button actions
+            const categoryBtnActions = document.querySelectorAll('.category-btn-action');
+            categoryBtnActions.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const card = e.target.closest('.category-card');
+                    const category = card.getAttribute('data-category');
+                    
+                    showMateriSection();
+                    
+                    // Load the selected category
+                    if (materi[category]) {
+                        loadKategori(category);
+                    } else {
+                        // Load first available category
+                        const firstCategory = Object.keys(materi)[0];
+                        loadKategori(firstCategory);
+                    }
+                });
+            });
+
+            // Back to categories button
+            const backBtn = document.getElementById('back-to-categories');
+            if (backBtn) {
+                backBtn.addEventListener('click', showCategoriesSection);
+            }
+        }
+
+        // Initialize on page load
+        init();
+        initHeroSlideshow();
+        initNavbarScroll();
+        initContactGlassForm();
+        setupMateriEventListeners();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a51145036076cfd',t:'MTc2NDI0MDc4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
